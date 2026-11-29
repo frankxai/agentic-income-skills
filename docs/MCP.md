@@ -1,8 +1,9 @@
 # MCP integration
 
-The `agentic-income` MCP server exposes the pack's catalog, fit check, playbook and
-income-graph tools to any MCP client. It is a public, unauthenticated read surface for
-catalog data plus draft/export generators that run against input you supply.
+The `agentic-income` MCP server exposes the pack's catalog, fit check, playbook,
+offer-experiment and income-graph tools to any MCP client. It is a public,
+unauthenticated read surface for catalog data plus draft/export generators that run
+against input you supply.
 
 | Field | Value |
 | --- | --- |
@@ -108,8 +109,15 @@ Tool groups:
 | Products | `list_products` |
 | Fit | `fit_check` |
 | Playbook | `get_playbook` |
+| Offer experiment | `draft_offer_experiment` |
 | Income graph | `describe_income_graph_schema`, `get_reference_income_graph`, `review_income_graph`, `draft_income_graph`, `draft_income_system_manifest`, `export_income_system_tasks` |
 | Economy Vault | `search_digital_economies`, `list_supply_costs`, `calculate_unit_margin` |
+
+The offer-experiment group is a single tool. `draft_offer_experiment` turns a redacted
+source excerpt plus your own price, cost and success-criterion assumptions into one
+portable `OfferBrief.v1`: a Markdown export, its SHA-256 and the structured brief. It
+fetches no source, reads no shared data, calls no provider and takes no external action;
+anything it could not take from you is returned as an assumption.
 
 The income-graph group is a four-step loop: read the schema, read the reference graph,
 review your graph, then draft or export. `export_income_system_tasks` returns tasks for
