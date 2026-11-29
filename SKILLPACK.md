@@ -31,7 +31,7 @@ Server `agentic-income`, version `1.0.0`, transport `streamable-http`.
 - Endpoint: <https://www.agenticincome.ai/api/mcp>
 - Manifest: <https://www.agenticincome.ai/.well-known/mcp.json>
 
-Sixteen tools, grouped by the job they do:
+Seventeen tools, grouped by the job they do:
 
 | Job | Tools |
 | --- | --- |
@@ -40,6 +40,7 @@ Sixteen tools, grouped by the job they do:
 | Products | `list_products` |
 | Fit | `fit_check` |
 | Playbook | `get_playbook` |
+| Offer experiment | `draft_offer_experiment` |
 | Income graph | `describe_income_graph_schema`, `get_reference_income_graph`, `review_income_graph`, `draft_income_graph`, `draft_income_system_manifest`, `export_income_system_tasks` |
 | Economy Vault | `search_digital_economies`, `list_supply_costs`, `calculate_unit_margin` |
 
